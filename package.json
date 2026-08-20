@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-dingtalk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DeepSeek Harness 钉钉机器人插件 — 通过钉钉群聊/单聊与 DSH Agent 对话，原生支持多轮对话、工具调用和 Markdown 渲染。",
   "type": "module",
   "main": "lib/index.js",

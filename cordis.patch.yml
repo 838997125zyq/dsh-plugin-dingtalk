@@ -17,3 +17,4 @@
       #   requireMentionInGroup: true
       #   idleTimeoutMs: 1800000
       #   thinkingIndicator: true
+      #   presetId: "standard"   # Agent preset, enables skills/tools (default: standard)

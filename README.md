@@ -121,6 +121,7 @@ export DINGTALK_APP_SECRET="你的AppSecret"
 | `requireMentionInGroup` | boolean | `true` | 群聊是否需要 @机器人 |
 | `idleTimeoutMs` | number | `1800000` | 会话空闲超时（毫秒） |
 | `thinkingIndicator` | boolean | `true` | 群聊思考提示 |
+| `presetId` | string | `'standard'` | Agent preset，决定可用的工具和 skill 列表。`standard` 包含完整的文件编辑、Shell、Skills、子代理等能力；设为 `minimal`/`code`/`cordis` 可切换为精简模式 |
 
 ### 🐛 常见问题
 
@@ -133,6 +134,11 @@ export DINGTALK_APP_SECRET="你的AppSecret"
 **Node.js 25 连接成功但收不到消息？**
 - 本插件已修复此问题：在导入 `dingtalk-stream` 前强制将 `ws` 包设为全局 WebSocket
 - 如果自行集成，需确保 `globalThis.WebSocket = require('ws')`
+
+**钉钉机器人找不到 skill？**
+- 本插件默认挂载 `standard` agent preset，该 preset 包含 `skill-filesystem` 和 `tool-skill`，可自动发现 `~/.agents/skills/` 下的所有 skill
+- 可通过 `presetId` 配置项切换 preset（如 `minimal`/`code`/`cordis`）
+- 注意：DSH 的 `dsh-web-app` bundle 在 host 层面禁用了 skill-filesystem/tool-skill，必须通过 agent preset 挂载才能使用 skill 系统
 
 ### 📁 项目结构
 
