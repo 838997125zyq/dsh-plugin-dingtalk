@@ -1,0 +1,19 @@
+# dsh-plugin-dingtalk bundle patch
+# Inserts the DingTalk bot bridge into a DSH profile's plugin stack.
+#
+# Install:
+#   dsh plugin --profile desktop add dsh-plugin-dingtalk
+#
+# Then uncomment and fill in the config below, OR set environment variables:
+#   DINGTALK_APP_KEY, DINGTALK_APP_SECRET
+#
+- insert:
+    - id: dingtalk-bot
+      name: 'dsh-plugin-dingtalk'
+      # config:
+      #   appKey: "dingxxxxxxxxxxxx"
+      #   appSecret: "你的AppSecret"
+      #   robotCode: "dingxxxxxxxxxxxx"
+      #   requireMentionInGroup: true
+      #   idleTimeoutMs: 1800000
+      #   thinkingIndicator: true

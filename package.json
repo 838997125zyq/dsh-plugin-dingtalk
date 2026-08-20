@@ -1,0 +1,65 @@
+{
+  "name": "dsh-plugin-dingtalk",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 钉钉机器人插件 — 通过钉钉群聊/单聊与 DSH Agent 对话，原生支持多轮对话、工具调用和 Markdown 渲染。",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "author": "838997125",
+  "homepage": "https://github.com/838997125/dsh-plugin-dingtalk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/838997125/dsh-plugin-dingtalk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/838997125/dsh-plugin-dingtalk/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "dingtalk",
+    "钉钉",
+    "bot",
+    "robot",
+    "channel",
+    "chatbot",
+    "ai",
+    "llm",
+    "agent"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "dingtalk-stream": "^2.1.5",
+    "ws": "^8.18.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.0",
+    "@deepseek-ai/dsh-agent": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-session": "*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
